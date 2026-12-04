@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: left;
+            background: #f2f2f2;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Marks Calculator</h2>
+
+    <input type="text" id="name"
+           placeholder="Enter Student Name">
+
+    <input type="number" id="english"
+           placeholder="English Marks (Out of 100)">
+
+    <input type="number" id="math"
+           placeholder="Math Marks (Out of 100)">
+
+    <input type="number" id="science"
+           placeholder="Science Marks (Out of 100)">
+
+    <input type="number" id="computer"
+           placeholder="Computer Marks (Out of 100)">
+
+    <input type="number" id="evs"
+           placeholder="EVS Marks (Out of 100)">
+
+    <br>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <button onclick="showMarks()">Show Marks</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    let students = [];
+
+    function addStudent() {
+
+        let name = document.getElementById("name").value;
+        let english = Number(document.getElementById("english").value);
+        let math = Number(document.getElementById("math").value);
+        let science = Number(document.getElementById("science").value);
+        let computer = Number(document.getElementById("computer").value);
+        let evs = Number(document.getElementById("evs").value);
+
+
+        if (name === "" ||
+            document.getElementById("english").value === "" ||
+            document.getElementById("math").value === "" ||
+            document.getElementById("science").value === "" ||
+            document.getElementById("computer").value === ""||
+            document.getElementById("evs").value === "") {
+
+            alert("Please fill all the fields!");
+            return;
+        }
+
+        if ([english, math, science, computer, evs].some(
+            mark => mark < 0 || mark > 100)) {
+            alert("Marks must be between 0 and 100!");
+            return;
+        }
+
+        let student = {
+            name: name,
+            english: english,
+            math: math,
+            science: science,
+            computer: computer,
+            evs: evs
+        };
+
+        students.push(student);
+
+        alert("Student Added Successfully!");
+
+        document.getElementById("name").value = "";
+        document.getElementById("english").value = "";
+        document.getElementById("math").value = "";
+        document.getElementById("science").value = "";
+        document.getElementById("computer").value = "";
+        document.getElementById("evs").value = "";
+    }
+
+    function showMarks() {
+
+        let result = document.getElementById("result");
+
+        if (students.length === 0) {
+            result.innerHTML = "No student records found!";
+            return;
+        }
+
+        let output = "<h3>Student Marks Details</h3>";
+
+        students.forEach(function(student, index) {
+
+            let total = student.english +
+                        student.math +
+                        student.science +
+                        student.computer +
+                        student.evs;
+
+            let percentage = total / 4;
+
+            output += `
+                <hr>
+                <h3>Student ${index + 1}: ${student.name}</h3>
+
+                English: ${student.english}<br>
+                Mathematics: ${student.math}<br>
+                Science: ${student.science}<br>
+                Computer: ${student.computer}<br>
+                EVS: ${student.evs}<br>
+
+                <br>
+                <b>Total Marks: ${total} / 400</b><br>
+                <b>Percentage: ${percentage.toFixed(2)}%</b>
+            `;
+        });
+
+        result.innerHTML = output;
+    }
+
+</script>
+
+</body>
+</html>
